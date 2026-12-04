@@ -26,6 +26,8 @@ public class InicioRunner implements CommandLineRunner{
 
         log.debug("Aplicación iniciada correctamente");
         log.debug("Siguiente numero " + numeroCuentaServiceImpl.siguiente());
+        
+        
     }
 
     

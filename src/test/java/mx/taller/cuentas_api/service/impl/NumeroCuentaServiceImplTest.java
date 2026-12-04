@@ -19,7 +19,7 @@ class NumeroCuentaServiceImplTest {
         String numero = service.siguiente();
         assertTrue(numero.matches("\\d{10}"));
     }
-
+    
     @Test
     //este test es para verificar que los numeros generados sean distintos y consecutivos
     void numerosDistintosyConsecutivos(){
@@ -31,8 +31,6 @@ class NumeroCuentaServiceImplTest {
         assertTrue(segundoNumero > primerNumero);   
         //verificar que la diferencia entre el segundo y el primer numero sea 1
         assertTrue(segundoNumero - primerNumero == 1);
-
-
     }
     
 }
