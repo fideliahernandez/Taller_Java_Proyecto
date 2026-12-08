@@ -14,14 +14,12 @@ import mx.taller.cuentas_api.util.MontoUtil;
 public class Cuenta {
     private Long id;
     private final String numero;
-    private final String titular;
+    private String titular;
     private BigDecimal saldo;
     private EstatusCuenta estatus;
 
     public Cuenta(String numero, String titular, BigDecimal saldo) {
-        if (titular == null || titular.isBlank()) {
-            throw new DatoInvalidoException("El titular es obligatorio");
-        }
+        validarTitular(titular);
         if (saldo == null || saldo.compareTo(BigDecimal.ZERO) < 0) {
             throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
         }
@@ -29,6 +27,11 @@ public class Cuenta {
         this.saldo = saldo;
         this.titular = titular;
         this.estatus = EstatusCuenta.ACTIVA;
+    }
+
+    public void actualizarTitular(String titular) {
+        validarTitular(titular);
+        this.titular = titular;
     }
 
     public void setId(Long id) {
@@ -61,6 +64,12 @@ public class Cuenta {
     private void validarCuentaActiva() {
         if (estatus == EstatusCuenta.BLOQUEADA) {
             throw new CuentaBloqueadaException("La cuenta está bloqueada");
+        }
+    }
+
+    private void validarTitular(String titular) {
+        if (titular == null || titular.isBlank()) {
+            throw new DatoInvalidoException("El titular es obligatorio");
         }
     }
 }

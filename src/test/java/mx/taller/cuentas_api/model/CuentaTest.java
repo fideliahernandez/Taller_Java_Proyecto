@@ -149,4 +149,22 @@ class CuentaTest {
         assertEquals("La cuenta está bloqueada", excepcion.getMessage());
         assertSaldo("100.00");
     }
+
+    @Test
+    @DisplayName("Ciclo 14: actualizar titular cambia el nombre de la cuenta")
+    void actualizarTitularCambiaElNombre() {
+        cuenta.actualizarTitular("Ana María López");
+
+        assertEquals("Ana María López", cuenta.getTitular());
+    }
+
+    @Test
+    @DisplayName("Ciclo 15 (R1): un titular vacío o nulo no reemplaza al actual")
+    void actualizarTitularInvalidoNoCambiaElNombre() {
+        assertAll(
+                () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular("  ")),
+                () -> assertThrows(DatoInvalidoException.class, () -> cuenta.actualizarTitular(null)));
+
+        assertEquals("Ana López", cuenta.getTitular());
+    }
 }
