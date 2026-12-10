@@ -4,6 +4,13 @@
     "name": "cuentas-api",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      { "key": "username", "value": "taller", "type": "string" },
+      { "key": "password", "value": "taller123", "type": "string" }
+    ]
+  },
   "variable": [
     {
       "key": "baseUrl",
@@ -14,11 +21,12 @@
   "item": [
     {
       "name": "01 Listar cuentas",
-      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/cuentas" }
+      "request": { "auth": { "type": "inherit" }, "method": "GET", "header": [], "url": "{{baseUrl}}/cuentas" }
     },
     {
       "name": "02 Abrir cuenta con saldo",
       "request": {
+        "auth": { "type": "inherit" },
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": { "mode": "raw", "raw": "{\n  \"titular\": \"Ana López\",\n  \"saldoInicial\": 100.00\n}", "options": { "raw": { "language": "json" } } },
@@ -89,6 +97,35 @@
     {
       "name": "12 Cerrar cuenta inexistente",
       "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/cuentas/99" }
+    },
+    {
+      "name": "13 Listar sin credenciales",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/cuentas"
+      }
+    },
+    {
+      "name": "14 Abrir con contraseña incorrecta",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "taller", "type": "string" },
+            { "key": "password", "value": "otra", "type": "string" }
+          ]
+        },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Carla Díaz\",\n  \"saldoInicial\": 10\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/cuentas"
+      }
     }
   ]
 }
