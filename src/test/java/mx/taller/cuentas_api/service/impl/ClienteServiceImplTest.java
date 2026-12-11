@@ -64,4 +64,16 @@ class ClienteServiceImplTest {
         verify(clienteRepository, never()).save(any());
     }
 
+    @Test
+    void crear_correoRepetido_lanzaExcepcion() {
+        ClienteRequest dto = new ClienteRequest();
+        dto.setNombre("Ana López");
+        dto.setCorreo("ana@correo.com");
+
+        when(clienteRepository.existsByCorreo("ana@correo.com")).thenReturn(true);
+
+        assertNotNull(assertThrows(CorreoDuplicadoException.class, () -> clienteService.crear(dto)));
+        verify(clienteRepository, never()).save(any());
+    }
+
 }
