@@ -89,4 +89,11 @@ class ClienteServiceImplTest {
         assertEquals("Carlos", encontrado.getNombre());
     }
 
+    @Test
+    void buscarPorId_noEncontrado_lanzaExcepcion() {
+        when(clienteRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertNotNull(assertThrows(ClienteNoEncontradoException.class, () -> clienteService.buscarPorId(99L)));
+    }
+
 }
