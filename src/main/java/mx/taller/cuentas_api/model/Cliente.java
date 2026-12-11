@@ -35,19 +35,35 @@ public class Cliente {
     }
 
     public Long getId(){
-        return this.id = id;
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getNombre(){
-        return this.nombre = nombre;
+        return nombre;
     }
 
     public String getCorreo(){
-        return this.correo = correo;
+        return correo;
     }
 
     public boolean isActivo(){
-        return this.activo = activo;
+        return activo;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setCorreo(String correo) {
+        this.correo = correo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
     }
 
 
