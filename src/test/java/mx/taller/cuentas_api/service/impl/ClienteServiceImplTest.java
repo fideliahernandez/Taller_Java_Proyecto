@@ -54,4 +54,14 @@ class ClienteServiceImplTest {
         verify(clienteRepository).save(any(Cliente.class));
     }
 
+    @Test
+    void crear_correoSinArroba_lanzaExcepcion() {
+        ClienteRequest dto = new ClienteRequest();
+        dto.setNombre("Ana López");
+        dto.setCorreo("anacorreo.com");
+
+        assertNotNull(assertThrows(DatoInvalidoException.class, () -> clienteService.crear(dto)));
+        verify(clienteRepository, never()).save(any());
+    }
+
 }
