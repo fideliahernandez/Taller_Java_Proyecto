@@ -76,4 +76,17 @@ class ClienteServiceImplTest {
         verify(clienteRepository, never()).save(any());
     }
 
+    @Test
+    void buscarPorId_correcto() {
+        Cliente cliente = new Cliente("Carlos", "carlos@correo.com");
+        cliente.setId(1L);
+
+        when(clienteRepository.findById(1L)).thenReturn(Optional.of(cliente));
+
+        Cliente encontrado = clienteService.buscarPorId(1L);
+
+        assertEquals(1L, encontrado.getId());
+        assertEquals("Carlos", encontrado.getNombre());
+    }
+
 }
